@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Grading System</title>
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins','Segoe UI',sans-serif;
+}
+
+
+body{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+
+}
+
+
+/* Student Details */
+
+.student{
+
+    position:absolute;
+    top:15px;
+    left:15px;
+
+    font-size:17px;
+    font-weight:600;
+
+    color:white;
+
+    letter-spacing:0.5px;
+
+}
+
+
+
+/* Main Card */
+
+.container{
+
+    width:420px;
+
+    background:#ffffff;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+
+    text-align:center;
+
+}
+
+
+
+/* Heading */
+
+h2{
+
+    color:#0f4c75;
+
+    margin-bottom:25px;
+
+    font-size:26px;
+
+}
+
+
+
+/* Input Fields */
+
+input{
+
+    width:100%;
+
+    padding:13px;
+
+    margin:12px 0;
+
+    border:2px solid #d1d5db;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+}
+
+
+
+input:focus{
+
+    outline:none;
+
+    border-color:#0f4c75;
+
+    box-shadow:0 0 10px rgba(15,76,117,0.4);
+
+}
+
+
+
+/* Button */
+
+button{
+
+    width:100%;
+
+    padding:13px;
+
+    background:#0f4c75;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    margin-top:12px;
+
+    transition:0.3s;
+
+}
+
+
+
+button:hover{
+
+    background:#3282b8;
+
+    transform:scale(1.03);
+
+}
+
+
+
+/* Result */
+
+#result{
+
+    margin-top:25px;
+
+    padding:18px;
+
+    border-radius:12px;
+
+    background:#e8f1f8;
+
+    border-left:6px solid #0f4c75;
+
+    text-align:left;
+
+    line-height:2;
+
+    color:#333;
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<!-- Student Details -->
+
+<div class="student">
+
+Name: Parth Kandikurwar <br>
+
+PRN: 24070521097
+
+</div>
+
+
+
+<div class="container">
+
+
+<h2>🎓 Student Grading System</h2>
+
+
+
+<input type="text" id="name" placeholder="Enter Student Name">
+
+
+
+<input type="number" id="marks" placeholder="Enter Marks (0-100)">
+
+
+
+<button onclick="calculateGrade()">
+
+Calculate Grade
+
+</button>
+
+
+
+<div id="result">
+
+Please enter student details.
+
+</div>
+
+
+
+</div>
+
+
+
+
+<script>
+
+
+function calculateGrade(){
+
+
+    let name=document.getElementById("name").value.trim();
+
+    let marks=document.getElementById("marks").value;
+
+
+
+    // Validation
+
+    if(name==""){
+
+        alert("Please enter student name.");
+
+        return;
+
+    }
+
+
+
+    if(marks==""){
+
+        alert("Please enter marks.");
+
+        return;
+
+    }
+
+
+
+    marks=Number(marks);
+
+
+
+    if(marks<0 || marks>100){
+
+        alert("Marks should be between 0 and 100.");
+
+        return;
+
+    }
+
+
+
+    // Grade Calculation
+
+    let grade;
+
+
+
+    if(marks>=90){
+
+        grade="A+";
+
+    }
+
+    else if(marks>=80){
+
+        grade="A";
+
+    }
+
+    else if(marks>=70){
+
+        grade="B";
+
+    }
+
+    else if(marks>=60){
+
+        grade="C";
+
+    }
+
+    else if(marks>=50){
+
+        grade="D";
+
+    }
+
+    else{
+
+        grade="F";
+
+    }
+
+
+
+    let status=(marks>=50) ? "Pass ✅" : "Fail ❌";
+
+
+
+    document.getElementById("result").innerHTML =
+
+    "<b>Student Name:</b> " + name + "<br>" +
+
+    "<b>Marks:</b> " + marks + "<br>" +
+
+    "<b>Grade:</b> " + grade + "<br>" +
+
+    "<b>Result:</b> " + status;
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>
