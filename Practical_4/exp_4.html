@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Palindrome Checker</title>
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins','Segoe UI',sans-serif;
+}
+
+
+body{
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    height:100vh;
+
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+
+}
+
+
+
+/* Student Details */
+
+.student{
+
+    font-size:18px;
+    font-weight:600;
+
+    color:white;
+
+    margin-bottom:20px;
+
+    text-align:center;
+
+    letter-spacing:0.5px;
+
+}
+
+
+
+
+.container{
+
+    width:420px;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+
+    text-align:center;
+
+}
+
+
+
+
+h2{
+
+    color:#d62828;
+
+    margin-bottom:25px;
+
+    font-size:26px;
+
+}
+
+
+
+
+input{
+
+    width:100%;
+
+    padding:13px;
+
+    margin:15px 0;
+
+    border:2px solid #f5b5b5;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+}
+
+
+
+
+
+input:focus{
+
+    outline:none;
+
+    border-color:#d62828;
+
+    box-shadow:0 0 10px rgba(214,40,40,0.3);
+
+}
+
+
+
+
+
+button{
+
+    width:100%;
+
+    padding:13px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#d62828;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+
+
+
+
+button:hover{
+
+    background:#b51717;
+
+    transform:scale(1.03);
+
+}
+
+
+
+
+
+#result{
+
+    margin-top:25px;
+
+    padding:18px;
+
+    background:#fff1f1;
+
+    border-left:6px solid #d62828;
+
+    border-radius:12px;
+
+    text-align:left;
+
+    line-height:2;
+
+    color:#333;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+<!-- Student Details -->
+
+<div class="student">
+
+Name: Parth Kandikurwar <br>
+
+PRN: 24070521097
+
+</div>
+
+
+
+
+<div class="container">
+
+
+
+<h2>🔄 Palindrome Checker</h2>
+
+
+
+<input type="text" id="text" placeholder="Enter a word">
+
+
+
+
+<button onclick="checkPalindrome()">
+
+Check Palindrome
+
+</button>
+
+
+
+
+<div id="result">
+
+Enter a word and click the button.
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+function checkPalindrome(){
+
+
+    try{
+
+
+        let text = document.getElementById("text").value.trim();
+
+
+
+        if(text === ""){
+
+            throw "Please enter a word.";
+
+        }
+
+
+
+        let original = text.toLowerCase();
+
+
+
+        const reverseString = str => str.split("").reverse().join("");
+
+
+
+        let reversed = reverseString(original);
+
+
+
+
+        const isPalindrome = function(str1,str2){
+
+            return str1 === str2;
+
+        };
+
+
+
+
+
+        function counter(){
+
+            let count = 0;
+
+            return function(){
+
+                count++;
+
+                return count;
+
+            }
+
+        }
+
+
+
+
+
+        const visit = counter();
+
+        let checks = visit();
+
+
+
+
+
+        let message = isPalindrome(original,reversed)
+
+        ? "It is a Palindrome."
+
+        : "It is NOT a Palindrome.";
+
+
+
+
+
+
+
+        document.getElementById("result").innerHTML =
+
+
+        "<b>Original:</b> " + text + "<br>" +
+
+        "<b>Reversed:</b> " + reversed + "<br>" +
+
+        "<b>Result:</b> " + message + "<br>" +
+
+        "<b>Closure Count:</b> " + checks;
+
+
+
+    }
+
+
+    catch(error){
+
+        alert(error);
+
+    }
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
